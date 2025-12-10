@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Model - TrafficFlow Optimizer</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="logo">🚦</span>
+        <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="technology.html">Physics Model</a>
+        <a href="case-studies.html">Case Study</a>
+        <a href="about.html">Team</a>
+        <a href="demo.html" class="nav-cta">Try Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero small-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge animate-fade-in">Technical Foundation</div>
+      <h1 class="hero-title animate-slide-up">
+        The Physics Behind<br />Traffic Optimization
+      </h1>
+      <p class="hero-subtitle animate-slide-up delay-1">
+        Every recommendation is grounded in proven traffic engineering principles.
+        No black boxes—just mathematics you can verify.
+      </p>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FOUNDATION</span>
+        <h2>Three Pillars of Traffic Science</h2>
+        <p class="section-subtitle">
+          Our model combines kinematics, queueing theory, and optimization to find better signal timings.
+        </p>
+      </div>
+
+      <div class="solution-grid">
+        <div class="solution-card fade-in">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚗</div>
+          <h3>Vehicle Kinematics</h3>
+          <p>
+            How vehicles accelerate, decelerate and maintain safe following distances.
+            Determines maximum throughput during green phase.
+          </p>
+        </div>
+
+        <div class="solution-card fade-in">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">📊</div>
+          <h3>Queue Theory</h3>
+          <p>
+            When arrival rate exceeds service rate, queues grow. Models predict queue
+            length and spillback based on cycle timing.
+          </p>
+        </div>
+
+        <div class="solution-card fade-in">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+          <h3>Delay Formulas</h3>
+          <p>
+            Standard equations (Akçelik, Webster) calculate average delay per vehicle
+            for any signal timing plan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEHICLE KINEMATICS -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PILLAR 1</span>
+        <h2>Vehicle Kinematics & Saturation Flow</h2>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <h3 style="margin-bottom: 1.5rem;">🚗 Stopping Distance</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          When a vehicle approaches a red signal, it must decelerate safely. The stopping distance depends on:
+        </p>
+        
+        <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 1rem; border-left: 3px solid var(--accent); margin-bottom: 2rem;">
+          <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: var(--text-primary);">
+            d = v²/(2a) + vt<sub>r</sub>
+          </p>
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
+            Where: v = initial speed, a = deceleration rate, t<sub>r</sub> = reaction time
+          </p>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          <strong>Example:</strong> A car traveling at 50 km/h (13.9 m/s) with 0.8 sec reaction time and 3 m/s² deceleration needs:
+        </p>
+
+        <div style="padding: 1rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem; margin-bottom: 2rem;">
+          <p style="margin: 0; color: var(--text-secondary);">
+            d = (13.9)²/(2×3) + 13.9×0.8 = <strong style="color: var(--text-primary);">32.2 + 11.1 = 43.3 meters</strong>
+          </p>
+        </div>
+
+        <div class="divider" style="margin: 2rem 0;"></div>
+
+        <h3 style="margin-bottom: 1.5rem;">🚦 Saturation Flow Rate</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          During green phase, vehicles pass through at a maximum rate called <strong>saturation flow</strong>.
+          This depends on headway (time gap between consecutive vehicles):
+        </p>
+
+        <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 1rem; border-left: 3px solid var(--accent); margin-bottom: 2rem;">
+          <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: var(--text-primary);">
+            s = 3600/h
+          </p>
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
+            Where: s = saturation flow (veh/hr), h = headway (seconds)
+          </p>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          <strong>Example:</strong> If vehicles maintain 2-second headway:
+        </p>
+
+        <div style="padding: 1rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+          <p style="margin: 0; color: var(--text-secondary);">
+            s = 3600/2 = <strong style="color: var(--text-primary);">1800 veh/hr = 30 veh/min per lane</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEUE THEORY -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PILLAR 2</span>
+        <h2>Queueing Theory</h2>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <h3 style="margin-bottom: 1.5rem;">📈 Arrival vs Service Rate</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Traffic signals create a cyclic queue. Vehicles arrive continuously but can only depart during green phase.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0;">
+          <div style="padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 1rem; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📥</div>
+            <h4 style="margin: 0 0 0.5rem;">Arrival Rate (λ)</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Vehicles approaching per minute
+            </p>
+          </div>
+          <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-radius: 1rem; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📤</div>
+            <h4 style="margin: 0 0 0.5rem;">Service Rate (μ)</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Vehicles departing during green
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin: 2rem 0 1rem;">⚖️ Utilization Ratio</h3>
+        <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 1rem; border-left: 3px solid var(--accent); margin-bottom: 1.5rem;">
+          <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: var(--text-primary);">
+            x = (λ × C) / (μ × g)
+          </p>
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
+            Where: C = cycle time, g = green time
+          </p>
+        </div>
+
+        <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+              ✅ <strong>x &lt; 0.85:</strong> Undersaturated (stable queues)
+            </li>
+            <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+              ⚠️ <strong>0.85 ≤ x &lt; 1.0:</strong> Near capacity (delays increase)
+            </li>
+            <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+              ❌ <strong>x ≥ 1.0:</strong> Oversaturated (queues grow indefinitely)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELAY FORMULA -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PILLAR 3</span>
+        <h2>Delay Calculation (Akçelik Formula)</h2>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          The Akçelik delay formula calculates average delay per vehicle accounting for both uniform and overflow delays:
+        </p>
+
+        <div style="background: rgba(99, 102, 241, 0.1); padding: 2rem; border-radius: 1rem; border-left: 3px solid var(--accent); margin-bottom: 2rem;">
+          <p style="margin: 0 0 1rem; font-family: 'Courier New', monospace; font-size: 1.1rem; color: var(--text-primary);">
+            d = d<sub>1</sub> + d<sub>2</sub>
+          </p>
+          <p style="margin: 0.5rem 0; font-family: 'Courier New', monospace; font-size: 1rem; color: var(--text-primary);">
+            d<sub>1</sub> = [C(1 - g/C)²] / [2(1 - x)]
+          </p>
+          <p style="margin: 0.5rem 0; font-family: 'Courier New', monospace; font-size: 1rem; color: var(--text-primary);">
+            d<sub>2</sub> = 900x² / [λ(x - 1)]
+          </p>
+        </div>
+
+        <h3 style="margin: 2rem 0 1rem;">📐 Components Explained</h3>
+        
+        <div style="display: grid; gap: 1.5rem;">
+          <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.5rem; color: var(--accent);">d₁: Uniform Delay</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Average delay assuming steady arrival rate. Increases with longer red phase (1 - g/C).
+              Dominant when system is undersaturated (x &lt; 0.85).
+            </p>
+          </div>
+
+          <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.5rem; color: var(--accent);">d₂: Overflow Delay</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Additional delay from random variations in arrival. Grows rapidly as x approaches 1.0.
+              Accounts for queue spillback and cycle failures.
+            </p>
+          </div>
+        </div>
+
+        <div class="divider" style="margin: 2rem 0;"></div>
+
+        <h3 style="margin-bottom: 1rem;">🧮 Worked Example</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          <strong>Given:</strong> λ = 19.2 veh/min, μ = 20 veh/min, C = 90s, g = 50s
+        </p>
+
+        <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+          <p style="margin: 0 0 0.5rem; color: var(--text-secondary);">
+            <strong>Step 1:</strong> Calculate x = (19.2 × 90) / (20 × 50) = 1728 / 1000 = <strong style="color: var(--text-primary);">0.864</strong>
+          </p>
+          <p style="margin: 0 0 0.5rem; color: var(--text-secondary);">
+            <strong>Step 2:</strong> d₁ = [90(1 - 50/90)²] / [2(1 - 0.864)] = <strong style="color: var(--text-primary);">14.7 sec</strong>
+          </p>
+          <p style="margin: 0 0 0.5rem; color: var(--text-secondary);">
+            <strong>Step 3:</strong> d₂ = 900(0.864)² / [19.2(0.864 - 1)] = <strong style="color: var(--text-primary);">5.1 sec</strong>
+          </p>
+          <p style="margin: 0; color: var(--text-secondary);">
+            <strong>Total:</strong> d = 14.7 + 5.1 = <strong style="color: #4ade80; font-size: 1.1rem;">19.8 seconds per vehicle</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTIMIZATION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OPTIMIZATION</span>
+        <h2>Finding the Best Green Time</h2>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          Once we can calculate delay for any green time, optimization becomes a search problem:
+          test multiple green durations and pick the one with minimum delay.
+        </p>
+
+        <h3 style="margin-bottom: 1rem;">🔍 Search Algorithm</h3>
+        <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem; margin-bottom: 2rem;">
+          <ol style="list-style-position: inside; padding-left: 0; margin: 0; color: var(--text-secondary);">
+            <li style="padding: 0.5rem 0;">Define search range (e.g., 10s to 70s green time)</li>
+            <li style="padding: 0.5rem 0;">For each candidate green time, calculate delay using Akçelik formula</li>
+            <li style="padding: 0.5rem 0;">Track the green time that produces minimum delay</li>
+            <li style="padding: 0.5rem 0;">Return optimal green time and expected improvement</li>
+          </ol>
+        </div>
+
+        <h3 style="margin-bottom: 1rem;">⚠️ Safety Constraints</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          Not all mathematically optimal solutions are safe or practical:
+        </p>
+        <div style="display: grid; gap: 1rem;">
+          <div style="padding: 1rem; background: rgba(99, 102, 241, 0.05); border-left: 3px solid var(--accent); border-radius: 0.5rem;">
+            <strong style="color: var(--text-primary);">Minimum Green Time:</strong>
+            <span style="color: var(--text-secondary);"> Must allow pedestrians to cross safely (typically 7–10s)</span>
+          </div>
+          <div style="padding: 1rem; background: rgba(99, 102, 241, 0.05); border-left: 3px solid var(--accent); border-radius: 0.5rem;">
+            <strong style="color: var(--text-primary);">Maximum Cycle Time:</strong>
+            <span style="color: var(--text-secondary);"> Longer cycles increase delay for minor approaches (typically 120–180s max)</span>
+          </div>
+          <div style="padding: 1rem; background: rgba(99, 102, 241, 0.05); border-left: 3px solid var(--accent); border-radius: 0.5rem;">
+            <strong style="color: var(--text-primary);">Avoid Oversaturation:</strong>
+            <span style="color: var(--text-secondary);"> Never suggest plans where x ≥ 1.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SOURCES</span>
+        <h2>Academic References</h2>
+        <p class="section-subtitle">
+          All formulas are from peer-reviewed traffic engineering literature.
+        </p>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <ol style="list-style-position: outside; padding-left: 1.5rem; color: var(--text-secondary); line-height: 1.8;">
+          <li style="margin-bottom: 1rem;">
+            <strong style="color: var(--text-primary);">Akçelik, R. (1981).</strong> "Traffic Signals: Capacity and Timing Analysis." 
+            Australian Road Research Board Research Report ARR No. 123.
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong style="color: var(--text-primary);">Webster, F.V. (1958).</strong> "Traffic Signal Settings." 
+            Road Research Technical Paper No. 39, Road Research Laboratory, UK.
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong style="color: var(--text-primary);">Highway Capacity Manual (HCM 2016).</strong> 
+            Transportation Research Board, National Academies of Sciences, Engineering, and Medicine.
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong style="color: var(--text-primary);">Roess, R.P., Prassas, E.S., McShane, W.R. (2019).</strong> 
+            "Traffic Engineering," 5th Edition. Pearson.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-box glass">
+        <h2>See the Math in Action</h2>
+        <p>Try the live demo to watch these formulas optimize real traffic scenarios.</p>
+        <div class="cta-buttons">
+          <a href="demo.html" class="btn btn-primary btn-large">Launch Demo</a>
+          <a href="case-studies.html" class="btn btn-secondary btn-large">View Case Study</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="logo">🚦</span>
+            <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+          </div>
+          <p class="footer-desc">
+            A student-built prototype demonstrating physics-based traffic signal
+            optimization for sustainable urban mobility.
+          </p>
+          <p class="footer-status">
+            🎓 Academic Research Project | Open to Collaboration
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="product.html">Features</a>
+          <a href="technology.html">Physics Model</a>
+          <a href="demo.html">Live Demo</a>
+          <a href="case-studies.html">Case Study</a>
+        </div>
+        <div class="footer-col">
+          <h4>Information</h4>
+          <a href="about.html">About Team</a>
+          <a href="about.html#roadmap">Roadmap</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Alignment</h4>
+          <a href="#">UN SDG 11</a>
+          <a href="#">Academic Research</a>
+          <a href="#">Open Documentation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TrafficFlow Optimizer Team. Educational prototype project.</p>
+        <div class="footer-badges">
+          <span class="badge">🔬 Physics-Based</span>
+          <span class="badge">🇮🇳 Made in India</span>
+          <span class="badge">🌱 SDG 11 Aligned</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

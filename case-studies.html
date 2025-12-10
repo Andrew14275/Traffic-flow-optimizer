@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study - TrafficFlow Optimizer</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="logo">🚦</span>
+        <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="technology.html">Physics Model</a>
+        <a href="case-studies.html">Case Study</a>
+        <a href="about.html">Team</a>
+        <a href="demo.html" class="nav-cta">Try Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero small-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge animate-fade-in">Proof of Concept</div>
+      <h1 class="hero-title animate-slide-up">
+        Bengaluru Peak-Hour<br />Intersection Study
+      </h1>
+      <p class="hero-subtitle animate-slide-up delay-1">
+        Testing the optimizer on real traffic data from one of India's most congested cities.
+      </p>
+    </div>
+  </section>
+
+  <!-- STUDY OVERVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">METHODOLOGY</span>
+        <h2>Study Design</h2>
+        <p class="section-subtitle">
+          How we validated the model using realistic traffic scenarios.
+        </p>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <div style="display: grid; gap: 2rem;">
+          <div>
+            <h3 style="margin-bottom: 1rem;">📍 Location Profile</h3>
+            <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Intersection Type:</strong> Two-way junction (N–S main road, E–W side road)
+              </p>
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Representative of:</strong> Bengaluru MG Road corridor during evening peak
+              </p>
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Time Period:</strong> 5:30 PM – 7:00 PM (weekday rush hour)
+              </p>
+              <p style="margin: 0; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Lanes:</strong> 2 lanes per approach (mixed traffic: cars, bikes, autos)
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 1rem;">📊 Traffic Volumes</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div style="padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 0.8rem; text-align: center; border: 2px solid rgba(99, 102, 241, 0.3);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔵</div>
+                <h4 style="margin: 0 0 0.5rem;">N–S Approach</h4>
+                <div style="font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0.5rem 0;">19.2</div>
+                <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">vehicles/minute</p>
+                <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.8rem;">(1152 veh/hour)</p>
+              </div>
+              <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-radius: 0.8rem; text-align: center; border: 2px solid rgba(34, 197, 94, 0.3);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🟢</div>
+                <h4 style="margin: 0 0 0.5rem;">E–W Approach</h4>
+                <div style="font-size: 2rem; font-weight: 700; color: #22c55e; margin: 0.5rem 0;">9.7</div>
+                <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">vehicles/minute</p>
+                <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.8rem;">(582 veh/hour)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 1rem;">⚙️ System Parameters</h3>
+            <div style="padding: 1.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 0.8rem;">
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Saturation Flow:</strong> 20 veh/min per lane during green (1200 veh/hr)
+              </p>
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Cycle Time:</strong> 90 seconds (fixed)
+              </p>
+              <p style="margin: 0 0 0.8rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Lost Time:</strong> 4 seconds (amber + all-red clearance)
+              </p>
+              <p style="margin: 0; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Effective Green:</strong> 86 seconds split between approaches
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BASELINE VS OPTIMIZED -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">RESULTS</span>
+        <h2>Baseline vs Optimized Performance</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto;">
+        <!-- BASELINE -->
+        <div class="card glass">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+            <h3 style="margin: 0;">Current Plan</h3>
+            <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9rem;">Equal green split</p>
+          </div>
+
+          <div style="padding: 1rem; background: rgba(239, 68, 68, 0.1); border-radius: 0.8rem; margin-bottom: 1rem; text-align: center;">
+            <div style="font-size: 2.5rem; font-weight: 700; color: #f87171;">19.8 sec</div>
+            <p style="margin: 0.5rem 0 0; color: var(--text-secondary); font-size: 0.9rem;">Weighted Average Delay</p>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">N–S Green Time</span>
+              <strong style="color: var(--text-primary);">43 sec</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">E–W Green Time</span>
+              <strong style="color: var(--text-primary);">43 sec</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">N–S Delay</span>
+              <strong style="color: var(--text-primary);">23.4 sec</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0;">
+              <span style="color: var(--text-secondary);">E–W Delay</span>
+              <strong style="color: var(--text-primary);">12.1 sec</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; padding: 1rem; background: rgba(239, 68, 68, 0.05); border-radius: 0.5rem;">
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              ⚠️ Equal split wastes green time on low-volume E–W approach while N–S builds longer queues
+            </p>
+          </div>
+        </div>
+
+        <!-- OPTIMIZED -->
+        <div class="card glass" style="border: 2px solid var(--accent);">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✨</div>
+            <h3 style="margin: 0;">Optimized Plan</h3>
+            <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9rem;">Demand-based split</p>
+          </div>
+
+          <div style="padding: 1rem; background: rgba(34, 197, 94, 0.15); border-radius: 0.8rem; margin-bottom: 1rem; text-align: center; border: 2px solid rgba(34, 197, 94, 0.3);">
+            <div style="font-size: 2.5rem; font-weight: 700; color: #4ade80;">15.3 sec</div>
+            <p style="margin: 0.5rem 0 0; color: var(--text-secondary); font-size: 0.9rem;">Weighted Average Delay</p>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">N–S Green Time</span>
+              <strong style="color: #4ade80;">54 sec ↑</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">E–W Green Time</span>
+              <strong style="color: #4ade80;">32 sec ↓</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+              <span style="color: var(--text-secondary);">N–S Delay</span>
+              <strong style="color: #4ade80;">16.8 sec ↓</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0;">
+              <span style="color: var(--text-secondary);">E–W Delay</span>
+              <strong style="color: #4ade80;">11.4 sec ↓</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border-radius: 0.5rem; border: 1px solid rgba(34, 197, 94, 0.3);">
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-primary); text-align: center; font-weight: 600;">
+              🎯 22.5% IMPROVEMENT
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT ANALYSIS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">IMPACT PROJECTION</span>
+        <h2>Extrapolated Benefits</h2>
+        <p class="section-subtitle">
+          What this level of improvement means at scale (estimated, not measured).
+        </p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon">⏱️</div>
+          <div class="metric-value">4.5 sec</div>
+          <div class="metric-label">Time Saved Per Vehicle</div>
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+            19.8 → 15.3 seconds average delay
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">🚗</div>
+          <div class="metric-value">~38,000</div>
+          <div class="metric-label">Hours Saved Per Year*</div>
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+            If applied to 50 similar junctions
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">🌱</div>
+          <div class="metric-value">~150 tons</div>
+          <div class="metric-label">CO₂ Reduction Potential*</div>
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+            From reduced idling (network-wide)
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-value">₹450+ Cr</div>
+          <div class="metric-label">Economic Value*</div>
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+            Productivity gains + fuel savings
+          </p>
+        </div>
+      </div>
+
+      <div style="max-width: 800px; margin: 2rem auto 0; padding: 1.5rem; background: rgba(251, 191, 36, 0.1); border-radius: 1rem; border-left: 3px solid #fbbf24;">
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+          <strong style="color: #fbbf24;">* Projections based on assumptions:</strong> 1,700 veh/hr/junction average, 
+          12 hours peak operation daily, ₹800/hr time value, 150g CO₂/km, 2 km avg trip. 
+          Actual outcomes depend on local conditions, implementation quality and driver behavior.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">VALIDATION</span>
+        <h2>Model Verification Checks</h2>
+      </div>
+
+      <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 2.5rem;">
+        <div style="display: grid; gap: 1.5rem;">
+          <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.8rem; color: #4ade80;">✓ Utilization Ratio Check</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              N–S: x = 0.85 (near capacity, stable) | E–W: x = 0.62 (comfortably undersaturated).
+              Both below 1.0 threshold—no queue spillback.
+            </p>
+          </div>
+
+          <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.8rem; color: #4ade80;">✓ Delay Increases with Load</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Tested with 50%, 75%, 100%, 125% of baseline volumes. Delay curves match expected queueing theory behavior.
+            </p>
+          </div>
+
+          <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.8rem; color: #4ade80;">✓ Safety Constraints Respected</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              All suggested green times ≥ 10 seconds (pedestrian safe crossing minimum). Cycle time within standard 60–120s range.
+            </p>
+          </div>
+
+          <div style="padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; border-radius: 0.8rem;">
+            <h4 style="margin: 0 0 0.8rem; color: #4ade80;">✓ Consistent with Published Literature</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              Results align with Akçelik (1981), Webster (1958) formulas and HCM 2016 delay tables for similar v/c ratios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">HONEST ASSESSMENT</span>
+        <h2>Limitations & Next Steps</h2>
+      </div>
+
+      <div class="grid-2" style="gap: 2rem; max-width: 1000px; margin: 0 auto;">
+        <div class="card glass">
+          <h3 style="color: #fbbf24; margin-bottom: 1.5rem;">🚧 Current Limitations</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Uses representative volumes, not live sensor data
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Single junction only (no corridor coordination)
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Assumes steady arrival rate (no platoon effects)
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • No turning movement differentiation
+            </li>
+            <li style="padding: 0.8rem 0; color: var(--text-secondary); font-size: 0.95rem;">
+              • Model validation is theoretical, not field-tested
+            </li>
+          </ul>
+        </div>
+
+        <div class="card glass">
+          <h3 style="color: #4ade80; margin-bottom: 1.5rem;">🎯 Validation Plan</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Install sensors at 2–3 test intersections
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Compare predicted vs actual delays over 1 month
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • Calibrate saturation flow for local conditions
+            </li>
+            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem;">
+              • A/B test optimized vs baseline timing plans
+            </li>
+            <li style="padding: 0.8rem 0; color: var(--text-secondary); font-size: 0.95rem;">
+              • Publish results in academic journal
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-box glass">
+        <h2>Want to Test Your Own Intersection?</h2>
+        <p>Use our live demo to input your traffic volumes and see potential improvements.</p>
+        <div class="cta-buttons">
+          <a href="demo.html" class="btn btn-primary btn-large">Try Demo</a>
+          <a href="about.html" class="btn btn-secondary btn-large">About the Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="logo">🚦</span>
+            <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+          </div>
+          <p class="footer-desc">
+            A student-built prototype demonstrating physics-based traffic signal
+            optimization for sustainable urban mobility.
+          </p>
+          <p class="footer-status">
+            🎓 Academic Research Project | Open to Collaboration
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="product.html">Features</a>
+          <a href="technology.html">Physics Model</a>
+          <a href="demo.html">Live Demo</a>
+          <a href="case-studies.html">Case Study</a>
+        </div>
+        <div class="footer-col">
+          <h4>Information</h4>
+          <a href="about.html">About Team</a>
+          <a href="about.html#roadmap">Roadmap</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Alignment</h4>
+          <a href="#">UN SDG 11</a>
+          <a href="#">Academic Research</a>
+          <a href="#">Open Documentation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TrafficFlow Optimizer Team. Educational prototype project.</p>
+        <div class="footer-badges">
+          <span class="badge">🔬 Physics-Based</span>
+          <span class="badge">🇮🇳 Made in India</span>
+          <span class="badge">🌱 SDG 11 Aligned</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

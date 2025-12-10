@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo - TrafficFlow Optimizer</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .demo-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 8rem 2rem 4rem;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .calculator-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .calculate-btn {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      background: var(--gradient-1);
+      border: none;
+      border-radius: 0.8rem;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .calculate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .results-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .results-empty {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .results-content {
+      display: none;
+    }
+
+    .results-content.active {
+      display: block;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: rgba(99, 102, 241, 0.05);
+      border-radius: 0.8rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .result-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .result-improvement {
+      background: rgba(34, 197, 94, 0.1);
+      border-left-color: #22c55e;
+    }
+
+    .result-improvement .result-value {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .visual-comparison {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .comparison-item {
+      text-align: center;
+    }
+
+    .comparison-bar {
+      height: 200px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 0.8rem;
+      position: relative;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .comparison-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--gradient-1);
+      transition: height 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .comparison-fill.optimized {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 0.5rem;
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 1rem;
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 0.8rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 0.8rem;
+      transition: all 0.3s;
+    }
+
+    .mode-tab.active {
+      background: var(--gradient-1);
+      color: white;
+    }
+
+    .calculator-mode {
+      display: none;
+    }
+
+    .calculator-mode.active {
+      display: block;
+    }
+
+    @media (max-width: 968px) {
+      .demo-grid,
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="logo">🚦</span>
+        <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="technology.html">Physics Model</a>
+        <a href="case-studies.html">Case Study</a>
+        <a href="about.html">Team</a>
+        <a href="demo.html" class="nav-cta">Try Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DEMO SECTION -->
+  <div class="demo-container">
+    <div class="demo-header">
+      <div class="badge">Interactive Prototype</div>
+      <h1 class="hero-title">Live Traffic Signal Calculator</h1>
+      <p class="hero-subtitle">
+        Input real traffic data and watch the physics-based optimizer find better signal timings in real-time.
+      </p>
+    </div>
+
+    <!-- MODE TABS -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="single">Single Approach</button>
+      <button class="mode-tab" data-mode="intersection">Two-Way Junction</button>
+    </div>
+
+    <!-- SINGLE APPROACH MODE -->
+    <div class="calculator-mode active" id="single-mode">
+      <div class="demo-grid">
+        <!-- INPUT PANEL -->
+        <div class="calculator-panel">
+          <h3>📊 Input Parameters</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Enter traffic data for one approach at a junction.
+          </p>
+
+          <div class="input-group">
+            <label class="input-label">Arrival Rate (vehicles/minute)</label>
+            <input type="number" class="input-field" id="arrival" value="19.2" step="0.1" />
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">
+              Average vehicles approaching per minute
+            </p>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Service Rate (vehicles/minute during green)</label>
+            <input type="number" class="input-field" id="service" value="20" step="0.1" />
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">
+              Max vehicles that can pass during green phase
+            </p>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Current Green Time (seconds)</label>
+            <input type="number" class="input-field" id="green" value="50" step="1" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Cycle Time (seconds)</label>
+            <input type="number" class="input-field" id="cycle" value="90" step="1" />
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">
+              Total time for one complete signal cycle
+            </p>
+          </div>
+
+          <button class="calculate-btn" id="calculateBtn">
+            ⚡ Calculate Optimal Timing
+          </button>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div class="results-panel">
+          <div class="results-empty" id="resultsEmpty">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+            <h3>Ready to Optimize</h3>
+            <p>Enter your traffic data and click Calculate to see the optimized signal timing.</p>
+          </div>
+
+          <div class="results-content" id="resultsContent">
+            <h3 style="margin-bottom: 1.5rem;">✅ Optimization Results</h3>
+            
+            <div class="result-item">
+              <span class="result-label">Current Average Delay</span>
+              <span class="result-value" id="currentDelay">—</span>
+            </div>
+
+            <div class="result-item">
+              <span class="result-label">Suggested Green Time</span>
+              <span class="result-value" id="optimalGreen">—</span>
+            </div>
+
+            <div class="result-item">
+              <span class="result-label">Optimized Delay</span>
+              <span class="result-value" id="optimizedDelay">—</span>
+            </div>
+
+            <div class="result-item result-improvement">
+              <span class="result-label">🎯 Improvement</span>
+              <span class="result-value" id="improvement">—</span>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(99, 102, 241, 0.05); border-radius: 0.8rem;">
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+                <strong>Interpretation:</strong> By adjusting green time from <span id="summaryOld">—</span>s to <span id="summaryNew">—</span>s, 
+                average delay decreases by <span id="summarySaved">—</span> seconds per vehicle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO-WAY JUNCTION MODE -->
+    <div class="calculator-mode" id="intersection-mode">
+      <div class="demo-grid">
+        <!-- INPUT PANEL -->
+        <div class="calculator-panel">
+          <h3>🚦 Two-Way Junction Input</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Enter volumes for both main road and side road.
+          </p>
+
+          <div class="input-group">
+            <label class="input-label">N–S Arrival Rate (veh/min)</label>
+            <input type="number" class="input-field" id="nsArrival" value="19.2" step="0.1" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">E–W Arrival Rate (veh/min)</label>
+            <input type="number" class="input-field" id="ewArrival" value="9.7" step="0.1" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Saturation Flow (veh/min)</label>
+            <input type="number" class="input-field" id="satFlow" value="20" step="0.1" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Cycle Time (seconds)</label>
+            <input type="number" class="input-field" id="cycle2" value="90" step="1" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Lost Time (seconds)</label>
+            <input type="number" class="input-field" id="lostTime" value="4" step="1" />
+          </div>
+
+          <button class="calculate-btn" id="calculateBtn2">
+            ⚡ Optimize Green Split
+          </button>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div class="results-panel">
+          <div class="results-empty" id="resultsEmpty2">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🚦</div>
+            <h3>Ready to Optimize Junction</h3>
+            <p>Enter both approach volumes to calculate optimal green split.</p>
+          </div>
+
+          <div class="results-content" id="resultsContent2">
+            <h3 style="margin-bottom: 1.5rem;">✅ Optimal Green Split</h3>
+            
+            <div class="result-item">
+              <span class="result-label">N–S Green Time</span>
+              <span class="result-value" id="nsGreen">—</span>
+            </div>
+
+            <div class="result-item">
+              <span class="result-label">E–W Green Time</span>
+              <span class="result-value" id="ewGreen">—</span>
+            </div>
+
+            <div class="result-item">
+              <span class="result-label">Weighted Avg Delay</span>
+              <span class="result-value" id="avgDelay">—</span>
+            </div>
+
+            <div class="result-item result-improvement">
+              <span class="result-label">🎯 Improvement</span>
+              <span class="result-value" id="improvement2">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL COMPARISON -->
+    <div class="visual-comparison" id="visualComparison" style="display: none;">
+      <h3 style="text-align: center; margin-bottom: 1rem;">📊 Before vs After Comparison</h3>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <h4>Current Plan</h4>
+          <div class="comparison-bar">
+            <div class="comparison-fill" id="currentBar">—</div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Average delay per vehicle
+          </p>
+        </div>
+        <div class="comparison-item">
+          <h4>Optimized Plan ✨</h4>
+          <div class="comparison-bar">
+            <div class="comparison-fill optimized" id="optimizedBar">—</div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Reduced by <strong id="savingsPercent">—</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // ===== DELAY CALCULATION =====
+    function calculateDelay(arrival, service, green, cycle) {
+      const x = (arrival * cycle) / (service * green);
+      if (!isFinite(x) || x <= 0) return NaN;
+      if (x >= 1.0) return Infinity;
+
+      const d1 = (cycle * Math.pow(1 - green / cycle, 2)) / (2 * (1 - x));
+      const d2 = (900 * Math.pow(x, 2)) / (arrival * (x - 1));
+      return d1 + d2;
+    }
+
+    // ===== SINGLE APPROACH OPTIMIZER =====
+    document.getElementById('calculateBtn').addEventListener('click', () => {
+      const arrival = parseFloat(document.getElementById('arrival').value);
+      const service = parseFloat(document.getElementById('service').value);
+      const green = parseFloat(document.getElementById('green').value);
+      const cycle = parseFloat(document.getElementById('cycle').value);
+
+      if (!arrival || !service || !green || !cycle) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      const currentDelay = calculateDelay(arrival, service, green, cycle);
+      
+      let bestGreen = green;
+      let bestDelay = currentDelay;
+      const minGreen = Math.max(10, green - 20);
+      const maxGreen = Math.min(cycle - 10, green + 20);
+
+      for (let g = minGreen; g <= maxGreen; g += 0.5) {
+        const d = calculateDelay(arrival, service, g, cycle);
+        if (isFinite(d) && d < bestDelay) {
+          bestDelay = d;
+          bestGreen = g;
+        }
+      }
+
+      const improvement = isFinite(currentDelay) && currentDelay > 0
+        ? ((currentDelay - bestDelay) / currentDelay) * 100
+        : 0;
+
+      // Update UI
+      document.getElementById('resultsEmpty').style.display = 'none';
+      document.getElementById('resultsContent').classList.add('active');
+      
+      document.getElementById('currentDelay').textContent = 
+        isFinite(currentDelay) ? currentDelay.toFixed(1) + ' sec' : '∞';
+      document.getElementById('optimalGreen').textContent = bestGreen.toFixed(0) + ' sec';
+      document.getElementById('optimizedDelay').textContent = bestDelay.toFixed(1) + ' sec';
+      document.getElementById('improvement').textContent = improvement.toFixed(1) + '%';
+      
+      document.getElementById('summaryOld').textContent = green;
+      document.getElementById('summaryNew').textContent = bestGreen.toFixed(0);
+      document.getElementById('summarySaved').textContent = (currentDelay - bestDelay).toFixed(1);
+
+      // Show visual comparison
+      document.getElementById('visualComparison').style.display = 'block';
+      setTimeout(() => {
+        const maxDelay = Math.max(currentDelay, bestDelay);
+        const currentHeight = (currentDelay / maxDelay) * 100;
+        const optimizedHeight = (bestDelay / maxDelay) * 100;
+        
+        document.getElementById('currentBar').style.height = currentHeight + '%';
+        document.getElementById('currentBar').textContent = currentDelay.toFixed(1) + 's';
+        document.getElementById('optimizedBar').style.height = optimizedHeight + '%';
+        document.getElementById('optimizedBar').textContent = bestDelay.toFixed(1) + 's';
+        document.getElementById('savingsPercent').textContent = improvement.toFixed(1) + '%';
+      }, 100);
+    });
+
+    // ===== TWO-WAY JUNCTION OPTIMIZER =====
+    document.getElementById('calculateBtn2').addEventListener('click', () => {
+      const nsArrival = parseFloat(document.getElementById('nsArrival').value);
+      const ewArrival = parseFloat(document.getElementById('ewArrival').value);
+      const sat = parseFloat(document.getElementById('satFlow').value);
+      const cycle = parseFloat(document.getElementById('cycle2').value);
+      const lost = parseFloat(document.getElementById('lostTime').value);
+
+      if (!nsArrival || !ewArrival || !sat || !cycle || lost == null) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      const effCycle = cycle - lost;
+      const baseGreenNS = effCycle / 2;
+      const baseGreenEW = effCycle / 2;
+
+      const dNSbase = calculateDelay(nsArrival, sat, baseGreenNS, cycle);
+      const dEWbase = calculateDelay(ewArrival, sat, baseGreenEW, cycle);
+      const avgBase = (nsArrival * dNSbase + ewArrival * dEWbase) / (nsArrival + ewArrival);
+
+      let bestGreenNS = baseGreenNS;
+      let bestGreenEW = baseGreenEW;
+      let bestAvg = avgBase;
+
+      for (let share = 0.3; share <= 0.7; share += 0.005) {
+        const gNS = effCycle * share;
+        const gEW = effCycle - gNS;
+        const dNS = calculateDelay(nsArrival, sat, gNS, cycle);
+        const dEW = calculateDelay(ewArrival, sat, gEW, cycle);
+        if (!isFinite(dNS) || !isFinite(dEW)) continue;
+        const avg = (nsArrival * dNS + ewArrival * dEW) / (nsArrival + ewArrival);
+        if (avg < bestAvg) {
+          bestAvg = avg;
+          bestGreenNS = gNS;
+          bestGreenEW = gEW;
+        }
+      }
+
+      const improvement = ((avgBase - bestAvg) / avgBase) * 100;
+
+      document.getElementById('resultsEmpty2').style.display = 'none';
+      document.getElementById('resultsContent2').classList.add('active');
+      
+      document.getElementById('nsGreen').textContent = bestGreenNS.toFixed(0) + ' sec';
+      document.getElementById('ewGreen').textContent = bestGreenEW.toFixed(0) + ' sec';
+      document.getElementById('avgDelay').textContent = bestAvg.toFixed(1) + ' sec';
+      document.getElementById('improvement2').textContent = improvement.toFixed(1) + '%';
+    });
+
+    // ===== MODE SWITCHING =====
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.calculator-mode').forEach(m => m.classList.remove('active'));
+        
+        tab.classList.add('active');
+        const mode = tab.dataset.mode;
+        document.getElementById(mode + '-mode').classList.add('active');
+        
+        // Hide visual comparison when switching modes
+        document.getElementById('visualComparison').style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

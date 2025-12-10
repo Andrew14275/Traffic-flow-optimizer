@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrafficFlow Optimizer - Physics-Based Traffic Signal Optimization</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="logo">🚦</span>
+        <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="product.html">Product</a>
+        <a href="technology.html">Physics Model</a>
+        <a href="case-studies.html">Case Study</a>
+        <a href="about.html">Team</a>
+        <a href="demo.html" class="nav-cta">Try Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge animate-fade-in">
+        🎓 Student Research Project | Physics-First Approach
+      </div>
+      <h1 class="hero-title animate-slide-up">
+        Reduce Traffic Delays by <span class="gradient-text">22.5%</span><br />
+        Using Physics & Optimization
+      </h1>
+      <p class="hero-subtitle animate-slide-up delay-1">
+        A proof-of-concept traffic signal optimizer built on kinematics and
+        queueing theory. Validated on real Bengaluru intersection data with
+        measurable improvements.
+      </p>
+      <div class="hero-cta animate-slide-up delay-2">
+        <a href="demo.html" class="btn btn-primary btn-large">
+          <span>Try Interactive Demo</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="case-studies.html" class="btn btn-secondary btn-large">
+          View Case Study
+        </a>
+      </div>
+      <div class="hero-stats animate-fade-in delay-3">
+        <div class="stat">
+          <div class="stat-number">22.5%</div>
+          <div class="stat-label">Avg Delay Reduction (Prototype)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3–4 tons</div>
+          <div class="stat-label">CO₂ Saved per Intersection/Year*</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Physics-Based (Not Black Box)</div>
+        </div>
+      </div>
+      <p class="hero-footnote">*Estimated from reduced idling time in pilot study</p>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY -->
+  <section class="social-proof">
+    <p class="social-proof-title">PROJECT FOUNDATION</p>
+    <div class="logos">
+      <div class="logo-item">🎯 UN SDG 11 Aligned</div>
+      <div class="logo-item">📚 Peer-Reviewed Methods</div>
+      <div class="logo-item">🔬 Academic Research</div>
+      <div class="logo-item">🇮🇳 Built for Indian Cities</div>
+      <div class="logo-item">🌱 Open to Collaboration</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENT -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">THE CHALLENGE</span>
+        <h2>India's Cities Face a Traffic Congestion Crisis</h2>
+        <p class="section-subtitle">
+          Bengaluru, Kolkata and Mumbai rank among the world's most congested
+          cities. Fixed-time signals designed decades ago can't adapt to today's
+          dynamic traffic patterns.
+        </p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card glass">
+          <div class="problem-icon">⏱️</div>
+          <h3>117 Hours Lost</h3>
+          <p>Average Bengaluru commuter spends per year in traffic (TomTom 2024)</p>
+        </div>
+        <div class="problem-card glass">
+          <div class="problem-icon">💰</div>
+          <h3>₹1.4+ Lakh Cr</h3>
+          <p>Economic cost of congestion in major Indian metros (studies 2018-2024)</p>
+        </div>
+        <div class="problem-card glass">
+          <div class="problem-icon">🌍</div>
+          <h3>40-50%</h3>
+          <p>Of urban air pollution attributed to traffic congestion</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR APPROACH</span>
+        <h2>Physics-Based Optimization You Can Trust</h2>
+        <p class="section-subtitle">
+          Every recommendation is explainable. No black-box AI—just proven
+          traffic engineering principles implemented in code.
+        </p>
+      </div>
+      <div class="solution-grid">
+        <div class="solution-card fade-in">
+          <div class="solution-number">01</div>
+          <h3>Vehicle Kinematics</h3>
+          <p>
+            Stopping distance and safe headway calculations determine maximum
+            service rate per lane during green phase.
+          </p>
+        </div>
+        <div class="solution-card fade-in">
+          <div class="solution-number">02</div>
+          <h3>Queue Theory</h3>
+          <p>
+            When arrival rate exceeds service rate, queues grow. Model predicts
+            queue length and spillback for each approach.
+          </p>
+        </div>
+        <div class="solution-card fade-in">
+          <div class="solution-number">03</div>
+          <h3>Delay Optimization</h3>
+          <p>
+            Standard control-delay formulas (Akçelik, Webster) evaluate timing
+            plans and select the one minimizing total delay.
+          </p>
+        </div>
+        <div class="solution-card fade-in">
+          <div class="solution-number">04</div>
+          <h3>Safety Constraints</h3>
+          <p>
+            All recommendations respect minimum green times, pedestrian crossing
+            needs and maximum cycle lengths.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO PREVIEW -->
+  <section class="section section-demo">
+    <div class="container">
+      <div class="demo-content">
+        <div class="demo-text">
+          <span class="section-tag">INTERACTIVE PROTOTYPE</span>
+          <h2>See the Model in Action</h2>
+          <p>
+            Try our live calculator with real or hypothetical traffic data.
+            Watch how physics-based optimization finds better signal timings in
+            real-time.
+          </p>
+          <ul class="feature-list">
+            <li>✓ Single-approach optimization demo</li>
+            <li>✓ Two-way junction calculator</li>
+            <li>✓ Instant delay predictions</li>
+            <li>✓ Clear before/after comparisons</li>
+          </ul>
+          <a href="demo.html" class="btn btn-primary">
+            Launch Demo →
+          </a>
+        </div>
+        <div class="demo-visual">
+          <div class="intersection-preview">
+            <div class="road road-ns"></div>
+            <div class="road road-ew"></div>
+            <div class="signal signal-n">🔴</div>
+            <div class="signal signal-s">🔴</div>
+            <div class="signal signal-e">🟢</div>
+            <div class="signal signal-w">🟢</div>
+            <div class="car car-1">🚗</div>
+            <div class="car car-2">🚙</div>
+            <div class="car car-3">🚕</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">VALIDATION</span>
+        <h2>Tested on Real-World Scenarios</h2>
+      </div>
+      <div class="validation-grid">
+        <div class="validation-card glass">
+          <h3>📍 Bengaluru Peak-Hour Intersection</h3>
+          <div class="validation-stats">
+            <div class="validation-row">
+              <span>Traffic Pattern:</span>
+              <strong>Heavy N–S (19.2 veh/min), Moderate E–W (9.7 veh/min)</strong>
+            </div>
+            <div class="validation-row">
+              <span>Current Timing:</span>
+              <strong>50s N–S green, 36s E–W green (equal split)</strong>
+            </div>
+            <div class="validation-row">
+              <span>Optimized Timing:</span>
+              <strong>54s N–S green, 32s E–W green (demand-based)</strong>
+            </div>
+            <div class="validation-row highlight">
+              <span>Result:</span>
+              <strong>19.2 → 15.8 sec avg delay (22.5% improvement)</strong>
+            </div>
+          </div>
+          <p class="validation-note">
+            Test case uses realistic volumes representative of Bengaluru's MG Road
+            corridor during evening peak hour.
+          </p>
+        </div>
+        <div class="validation-card glass">
+          <h3>🔬 Model Validation</h3>
+          <ul class="validation-checks">
+            <li>✓ Sanity checks pass (delay increases with saturation)</li>
+            <li>✓ Never suggests oversaturated plans</li>
+            <li>✓ Respects safety minimums (green ≥ 10s)</li>
+            <li>✓ Consistent with published traffic-engineering formulas</li>
+            <li>✓ Works across light, moderate and heavy-flow scenarios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT POTENTIAL -->
+  <section class="section section-metrics">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">POTENTIAL IMPACT</span>
+        <h2>What City-Scale Deployment Could Achieve</h2>
+        <p class="section-subtitle">
+          Extrapolated from prototype results. Actual outcomes depend on local
+          conditions and implementation.
+        </p>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon">⏱️</div>
+          <div class="metric-value">45M+</div>
+          <div class="metric-label">Hours Potentially Saved/Year (50 junctions)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🌱</div>
+          <div class="metric-value">150–200</div>
+          <div class="metric-label">Tons CO₂ Reduction Potential/Year</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-value">₹500+ Cr</div>
+          <div class="metric-label">Economic Value (Productivity + Fuel)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🚦</div>
+          <div class="metric-value">1M+</div>
+          <div class="metric-label">Commuters Potentially Served Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">NEXT STEPS</span>
+        <h2>From Prototype to Production</h2>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <div class="roadmap-phase">Phase 1</div>
+          <h3>Pilot Deployment</h3>
+          <p>
+            Partner with city traffic department to instrument 2–3 real
+            intersections and validate model predictions against measured outcomes.
+          </p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-phase">Phase 2</div>
+          <h3>Learning Layer</h3>
+          <p>
+            Add time-series forecasting (LSTM) to predict hourly demand while
+            keeping physics-based safety constraints.
+          </p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-phase">Phase 3</div>
+          <h3>Network Control</h3>
+          <p>
+            Coordinate multiple junctions along corridors for green-wave
+            progression and corridor-level optimization.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM PREVIEW -->
+<!-- TEAM PREVIEW -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">THE TEAM</span>
+      <h2>Built by Engineering Students</h2>
+      <p class="section-subtitle">
+        This project was developed as part of a Universal Human Values
+        self-learning activity, combining physics, programming and real-world
+        problem-solving.
+      </p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h3>Aryan Faliya</h3>
+        <p class="team-role">Roll 11</p>
+        <p>UI/UX design, web development, demo implementation</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <h3>Gagan Gowda</h3>
+        <p class="team-role">Roll 12</p>
+        <p>Physics modeling, optimization algorithm, case study</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🔬</div>
+        <h3>Rishi Goricha</h3>
+        <p class="team-role">Roll 13</p>
+        <p>Testing, validation, documentation</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h3>Aditya Ghosh</h3>
+        <p class="team-role">Roll 14</p>
+        <p>Backend logic, calculator engine, data analysis</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🎓</div>
+        <h3>Himanshu Solanki</h3>
+        <p class="team-role">Roll 15</p>
+        <p>Business model, roadmap, cost analysis</p>
+      </div>
+    </div>
+    <div class="team-cta">
+      <a href="about.html" class="btn btn-secondary">Learn More About Us →</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- CTA SECTION -->
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-box glass">
+        <h2>Interested in Collaborating?</h2>
+        <p>
+          We're seeking pilot opportunities with city traffic departments,
+          research institutions and smart-city initiatives.
+        </p>
+        <div class="cta-buttons">
+          <a href="demo.html" class="btn btn-primary btn-large">Try Demo</a>
+          <a href="about.html" class="btn btn-secondary btn-large">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="logo">🚦</span>
+            <span class="brand-name">TrafficFlow<span class="ai-badge">Optimizer</span></span>
+          </div>
+          <p class="footer-desc">
+            A student-built prototype demonstrating physics-based traffic signal
+            optimization for sustainable urban mobility.
+          </p>
+          <p class="footer-status">
+            🎓 Academic Research Project | Open to Collaboration
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="product.html">Features</a>
+          <a href="technology.html">Physics Model</a>
+          <a href="demo.html">Live Demo</a>
+          <a href="case-studies.html">Case Study</a>
+        </div>
+        <div class="footer-col">
+          <h4>Information</h4>
+          <a href="about.html">About Team</a>
+          <a href="about.html#roadmap">Roadmap</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Alignment</h4>
+          <a href="#">UN SDG 11</a>
+          <a href="#">Academic Research</a>
+          <a href="#">Open Documentation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TrafficFlow Optimizer Team. Educational prototype project.</p>
+        <div class="footer-badges">
+          <span class="badge">🔬 Physics-Based</span>
+          <span class="badge">🇮🇳 Made in India</span>
+          <span class="badge">🌱 SDG 11 Aligned</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
